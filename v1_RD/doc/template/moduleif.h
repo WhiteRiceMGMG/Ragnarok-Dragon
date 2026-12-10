@@ -1,5 +1,5 @@
 /**************************************************************************//**
- * @file      [module].h
+ * @file
  * @brief     [MODULE] 外部公開ヘッダ
  * @ingroup   [module]
  *
@@ -34,7 +34,7 @@
 /** @brief 和名 lsb=-,unit=- */
 extern uint8 g_XxxxXxxx;
 
-/** @} */ /* ▲▲▲  external variable, macros ▲▲▲ */
+/** @} */ /* ▲▲▲ external variable, macros ▲▲▲ */
 
 
 /**************************************************************************//**
@@ -51,9 +51,6 @@ extern uint8 g_XxxxXxxx;
 void g_vdModuleInit( void );
 
 /** @} */ /* ▲▲▲ external function prototype ▲▲▲ */
-
-
-
 
 #endif /* [MODULE_H] */
 /** @} */ /* ▲▲▲ group [module] ▲▲▲*/
