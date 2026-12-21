@@ -1,26 +1,26 @@
 /**************************************************************************//**
  * @file
- * @brief     [MODULE] 外部公開ヘッダ
- * @ingroup   [module]
+ * @brief     APPRGDRMOTH 外部公開ヘッダ
+ * @ingroup   AppRgdrMoth
  *
  * @par ドメイン
- *            [DOMAIN]
+ *            APP
  *
  * @author    agawa
- * @date      YYYY.MM.DD
- * @copyright (c) 20XX agawa
+ * @date      2026.12.21
+ * @copyright (c) 2026 agawa
  *
  * @par 改訂履歴
  * | 日付       | 内容             |
  * |------------|------------------|
- * | YYYY.MM.DD | 新規作成         |
+ * | 2026.12.21 | 新規作成         |
 ***************************************************************************//**
- * @defgroup [module] [モジュール和名]
- * @brief    [モジュール概要]
+ * @defgroup AppRgdrMoth APPラグドラ駆動初期化
+ * @brief    ラグドラ駆動調停
 ******************************************************************************/
-/** @{ */ /* ▼▼▼ group [module] ▼▼▼ */
-#ifndef MODULE_H
-#define MODULE_H
+/** @{ */ /* ▼▼▼ group AppRgdrMoth ▼▼▼ */
+#ifndef APPRGDRMOTH_H
+#define APPRGDRMOTH_H
 
 /******************************************************************************
  * include
@@ -31,11 +31,16 @@
 ******************************************************************************/
 /** @{ */ /* ▼▼▼  external variable, macros ▼▼▼ */
 
-/** @brief 和名 lsb=-,unit=- */
-extern uint8 g_XxxxXxxx;
+/** @brief ID MOTION */
+enum
+{
+    ID_MOTION_START = 0,
+    ID_ID_MOTION_SWING_SOWRD,
+    ID_MOTION_END
+}
+    
 
 /** @} */ /* ▲▲▲ external variable, macros ▲▲▲ */
-
 
 /**************************************************************************//**
  * @name 外部公開関数プロトタイプ宣言
@@ -43,14 +48,22 @@ extern uint8 g_XxxxXxxx;
 /** @{ */ /* ▼▼▼ external function prototype ▼▼▼ */
 
 /**************************************************************************//**
- * @brief   [関数和名]
- * @details 引数          ：[なし] @n
- *          返り値        ：[なし] @n
- *          処理タイミング：[任意]
+ * @brief   APPラグドラ駆動初期化
+ * @details 引数          ：なし @n
+ *          返り値        ：なし @n
+ *          処理タイミング：Init
 ******************************************************************************/
-void g_vdModuleInit( void );
+void gvdAppRgdrMothInit( void );
+
+/**************************************************************************//**
+ * @brief   APPラグドラ駆動セット
+ * @details 引数          ：ID   @n
+ *          返り値        ：なし @n
+ *          処理タイミング：要求時
+******************************************************************************/
+void gvdAppRgdrMothSet( uint8 id );
 
 /** @} */ /* ▲▲▲ external function prototype ▲▲▲ */
 
-#endif /* [MODULE_H] */
-/** @} */ /* ▲▲▲ group [module] ▲▲▲*/
+#endif /* APPRGDRMOTH_H */
+/** @} */ /* ▲▲▲ group AppRgdrMot ▲▲▲*/

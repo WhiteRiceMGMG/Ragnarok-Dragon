@@ -1,3 +1,6 @@
+/******************************************************************/
+/* 剣を振るモーションの検討                                       */
+/******************************************************************/
 /* APP */
 /* ボタンが押されたら、gvdSalJntCtlSetをコール */
 void AppRgdrMot( void )
@@ -84,9 +87,37 @@ gvdIoaApiSetPwmWidth( id , pluseTime )
     /* シミュレーション OR MCALの関数をコールして出力を依頼 */
 }
  
+/******************************************************************/
+/* ボタンの検討                                                   */
+/******************************************************************/
+/* APP */
+/* ボタンが押されたら、gvdSalJntCtlSetをコール */
+void AppRgdrMot( void )
+{
+    if ( gu8SalAtk1SwSts == (uint8)ON )
+    {
+        /* ボタンが押された場合の処理 */
+    }
+}
 
+/* SAL  */
+void gvdSalAtkSw116msin( void )
+{
+    /* DRVからボタン状態を取得 */
+    btn = gvdDrvRgdrBtnGet( id )
+    /* 補正とともにフラグを立てる */
+    gu8SalAtk1SwSts = btn
+}
 
+/* DRV */
+void gvdDrvRgdrBtnGet( uint8 id )
+{
+    gu8IoaApiGetDigin( id );
+}
 
-
-
+/* IOA */
+void gu8IoaApiGetDigin( uint id )
+{
+    gvdMcalGpioRead( );
+}
 
