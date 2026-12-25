@@ -1,26 +1,26 @@
 /**************************************************************************//**
  * @file
- * @brief     [MODULE] 外部公開ヘッダ
- * @ingroup   [module]
+ * @brief     SALJNTCTL 外部公開ヘッダ
+ * @ingroup   SalJntCtl
  *
  * @par ドメイン
- *            [DOMAIN]
+ *            SAL
  *
  * @author    agawa
- * @date      YYYY.MM.DD
- * @copyright (c) 20XX agawa
+ * @date      2026.12.25
+ * @copyright (c) 2026 agawa
  *
  * @par 改訂履歴
  * | 日付       | 内容             |
  * |------------|------------------|
- * | YYYY.MM.DD | 新規作成         |
+ * | 2902612.25 | 新規作成         |
 ***************************************************************************//**
- * @defgroup [module] [モジュール和名]
- * @brief    [モジュール概要]
+ * @defgroup SalJntCtl SAL関節駆動
+ * @brief    機体の関節駆動を行う
 ******************************************************************************/
-/** @{ */ /* ▼▼▼ group [module] ▼▼▼ */
-#ifndef MODULE_H
-#define MODULE_H
+/** @{ */ /* ▼▼▼ group SalJntCtl ▼▼▼ */
+#ifndef SALJNTCTL_H
+#define SALJNTCTL_H
 
 /******************************************************************************
  * include
@@ -43,14 +43,31 @@ extern uint8 g_XxxxXxxx;
 /** @{ */ /* ▼▼▼ external function prototype ▼▼▼ */
 
 /**************************************************************************//**
- * @brief   [関数和名]
- * @details 引数          ：[なし] @n
- *          返り値        ：[なし] @n
- *          処理タイミング：[任意]
+ * @brief   SAL関節駆動初期化
+ * @details 引数          ：なし @n
+ *          返り値        ：なし @n
+ *          処理タイミング：Init時
 ******************************************************************************/
-void g_vdModuleInit( void );
+void gvdSalJntCtlInit( void );
+
+/**************************************************************************//**
+ * @brief   SAL関節駆動16ms出力
+ * @details 引数          ：なし @n
+ *          返り値        ：なし @n
+ *          処理タイミング：16msout時
+******************************************************************************/
+void gvdSalJntCtl16msout( void );
+
+/**************************************************************************//**
+ * @brief   SAL関節駆動セット
+ * @details 引数          ：ID, position, velocity @n
+ *          返り値        ：なし @n
+ *          処理タイミング：要求時
+******************************************************************************/
+void gvdSalJntCtlSet(uint8 id, uint16 position, uint16 vel );
 
 /** @} */ /* ▲▲▲ external function prototype ▲▲▲ */
 
-#endif /* [MODULE_H] */
-/** @} */ /* ▲▲▲ group [module] ▲▲▲*/
+#endif /* SALJNTCTL_H */
+/** @} */ /* ▲▲▲ group SalJntCtl
+ ▲▲▲*/
