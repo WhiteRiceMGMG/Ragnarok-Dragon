@@ -91,8 +91,9 @@ void gvdSalJntCtl16msout( void )
  *         返り値        ：なし
  *         処理タイミング：要求時
 ******************************************************************************/
-void gvdSalJntCtlSet( void )
+void gvdSalJntCtlSet( uint8 id, uint16 pos, uint16 vel )
 {
+    
     
 }
 
